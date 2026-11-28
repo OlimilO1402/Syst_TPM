@@ -57,10 +57,10 @@ Private Sub Form_Load()
 End Sub
 
 Private Sub Form_Resize()
-    Dim L As Single, t As Single: t = Text1.Top
+    Dim l As Single, t As Single: t = Text1.Top
     Dim W As Single: W = Me.ScaleWidth
     Dim H As Single: H = Me.ScaleHeight - t
-    If W > 0 And H > 0 Then Text1.Move L, t, W, H
+    If W > 0 And H > 0 Then Text1.Move l, t, W, H
 End Sub
 
 Private Sub BtnInfo_Click()
@@ -69,7 +69,7 @@ Private Sub BtnInfo_Click()
 End Sub
 
 Private Sub BtnIsTPMActive_Click()
-    If Not MShell32.IsAdmin Then
+    If Not MPtr.IsAdmin Then
         If MsgBox("You must run the application as administrator!" & vbCrLf & "Check anyway?", vbOKCancel) = vbCancel Then Exit Sub
     End If
     Dim tpm As New TrustPM
